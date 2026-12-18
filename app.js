@@ -98,4 +98,20 @@ $('print').onclick=()=>{
 $('backup').onclick=()=>{if(window.Android)return Android.backup(JSON.stringify(db));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='veena-backup.json';a.click()};
 $('restore').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.products)||!Array.isArray(d.bills))throw 0;if(confirm('Abhi ka data badal jayega. Theek hai?')){db={cart:[],...d};db.products.forEach((p,i)=>{p.id=p.id||Date.now()+i;p.embs=p.embs||[];if(p.stock===undefined)p.stock=null});canSave=true;render()}}catch(x){alert('Yeh backup file sahi nahi hai.')}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-render();
+
+// ---- login ----
+const PK='veena_pin', DEFAULT_PIN='1234';
+const getPin=()=>localStorage.getItem(PK)||DEFAULT_PIN;
+let role=null;
+function enter(r){role=r;sessionStorage.setItem('veena_role',r);document.body.classList.toggle('staff',r==='staff');
+  $('login').hidden=true;$('hdr').hidden=false;$('app').hidden=false;$('pin').value='';render()}
+function leave(){sessionStorage.removeItem('veena_role');role=null;stop();$('app').hidden=true;$('hdr').hidden=true;$('login').hidden=false;$('pinbox').hidden=true;$('pinmsg').textContent=''}
+$('asStaff').onclick=()=>enter('staff');
+$('asMgr').onclick=()=>{$('pinbox').hidden=false;$('pin').focus()};
+$('pinBack').onclick=()=>{$('pinbox').hidden=true;$('pin').value='';$('pinmsg').textContent=''};
+$('pinGo').onclick=()=>{if($('pin').value===getPin())enter('manager');else{$('pinmsg').textContent='PIN galat hai.';$('pin').value=''}};
+$('pin').onkeydown=e=>{if(e.key==='Enter')$('pinGo').click()};
+$('logout').onclick=()=>{if(db.cart.length&&!confirm('Bill adhoora hai. Phir bhi logout karein?'))return;leave()};
+$('setpin').onclick=()=>{if(role!=='manager')return;const p=$('newpin').value.trim();if(!/^\d{4,}$/.test(p))return alert('PIN kam se kam 4 ank ka hona chahiye.');localStorage.setItem(PK,p);$('newpin').value='';alert('Naya PIN save ho gaya.')};
+const saved=sessionStorage.getItem('veena_role');
+if(saved)enter(saved);
