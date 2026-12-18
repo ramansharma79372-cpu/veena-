@@ -3,31 +3,51 @@
 <meta name="theme-color" content="#a3002a">
 <title>Veena Traders Billing</title><link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#eef3ef;color:#12241d;padding-bottom:40px}
-
-main{padding:12px;max-width:600px;margin:auto}
-button,input{font:inherit;padding:12px;border-radius:8px;border:1px solid #9db3a8}
-button{background:#fff;color:#12241d}.p{background:#a3002a;color:#fff;font-weight:700}
-input{width:100%;margin:4px 0;background:#fff}.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>*{flex:1}
-.row small{display:block}.n{flex:0 0 44px}.total{font-size:32px;font-weight:700;text-align:right;border-top:3px double #a3002a;margin:10px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}details{margin-top:14px}summary{padding:8px 0;font-weight:700}
-.th{width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px}#prev{max-width:90px;border-radius:8px}.low{color:#a33}#login{max-width:360px;margin:0 auto;padding:40px 20px;text-align:center}.lg{width:150px}#login h1{font:700 28px Georgia,serif;color:#a3002a;margin:8px 0}
-.big{width:100%;margin:8px 0;padding:18px;font-size:20px}#hdr{display:flex;align-items:center;gap:10px;background:#a3002a;color:#fff;padding:8px 14px;font:700 22px Georgia,serif}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4f1f1;color:#2a1519}
+button,input{font:inherit;padding:12px;border-radius:8px;border:1px solid #c9b3b7}
+button{background:#fff;color:#2a1519}.p{background:#a3002a;color:#fff;font-weight:700;border-color:#a3002a}
+input{width:100%;margin:4px 0;background:#fff}[hidden]{display:none!important}
+main{padding:12px 12px 90px;max-width:600px;margin:auto}h3{margin:16px 0 6px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>*{flex:1}.row small{display:block}.n{flex:0 0 44px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.low{color:#a33}
+#login{max-width:360px;margin:0 auto;padding:40px 20px;text-align:center}.lg{width:150px}#login h1{font:700 28px Georgia,serif;color:#a3002a;margin:8px 0}
+.big{width:100%;margin:8px 0;padding:18px;font-size:20px}
+#hdr{display:flex;align-items:center;gap:10px;background:#a3002a;color:#fff;padding:8px 14px;font:700 22px Georgia,serif}
 #hdr span{flex:1}#hdr button{padding:8px 12px;font:14px system-ui}.hl{height:40px;background:#fff;border-radius:6px;padding:2px}
-body.staff .mgr,body.staff .th{display:none}[hidden]{display:none!important}
-</style></head><body><div id="login"><img src="logo.png" alt="Veena Traders" class="lg"><h1>Veena Traders</h1><p>Kaun login kar raha hai?</p>
+#nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #c9b3b7;padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{flex:1;border:0;border-radius:0;padding:14px 2px;font-size:14px;background:#fff}#nav .on{color:#a3002a;font-weight:700;border-top:3px solid #a3002a}
+.total{font-size:32px;font-weight:700;text-align:right;border-top:3px double #a3002a;margin:10px 0}
+.th{width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px}#prev{max-width:90px;border-radius:8px}
+.air{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;text-align:left}.aimg{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+body.staff #list,body.staff #nav{display:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:#fff;border-radius:10px;padding:12px}.card small{color:#7a5a60}.card b{display:block;font-size:20px;margin-top:4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;background:#fff;border-radius:10px;padding:10px}.col{flex:1;text-align:center;font-size:11px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bar{background:#a3002a;border-radius:4px 4px 0 0;min-height:2px}
+.srow{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px;margin:6px 0}.srow .info{flex:1}.srow button{padding:8px 10px}.simg{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#eee;flex:none}
+</style></head><body>
+<div id="login"><img src="logo.png" alt="Veena Traders" class="lg"><h1>Veena Traders</h1><p>Kaun login kar raha hai?</p>
 <button class="p big" id="asMgr">Manager</button><button class="big" id="asStaff">Staff</button>
 <div id="pinbox" hidden><input id="pin" type="password" inputmode="numeric" placeholder="PIN daalein"><div class="row"><button id="pinBack">Peeche</button><button class="p" id="pinGo">Login</button></div><small id="pinmsg"></small></div></div>
-<header id="hdr" hidden><img src="logo.png" alt="" class="hl"><span>Veena Traders</span><button id="logout">Logout</button></header><main id="app" hidden>
+<header id="hdr" hidden><img src="logo.png" alt="" class="hl"><span>Veena Traders</span><button id="logout">Logout</button></header>
+<main id="app" hidden>
+<section class="tab" id="t-home" hidden><div class="cards" id="cards"></div>
+<h3>Pichhle 7 din ki sale</h3><div class="bars" id="bars"></div>
+<h3>Sabse zyada bikne wale (30 din)</h3><div id="top"></div>
+<h3>Dhyan dein</h3><div id="alerts"></div>
+<h3>Settings</h3><div class="row"><input id="newpin" type="password" inputmode="numeric" placeholder="Naya Manager PIN (4+ ank)"><button id="setpin">PIN save karein</button></div>
+<button id="backup" style="width:100%;margin:6px 0">Backup download karein</button><p>Backup wapas laayein:</p><input type="file" id="restore" accept=".json"></section>
+<section class="tab" id="t-bill" hidden>
 <button class="p" id="scan" style="width:100%">Barcode scan karein</button><div id="reader"></div>
-<input id="q" placeholder="Saaman ka naam ya barcode"><button id="ai" style="width:100%;margin:6px 0">Photo se saaman pehchanein</button><div id="aires"></div><div id="list" class="grid"></div>
+<input id="q" placeholder="Barcode likhein ya naam dhoondhein"><button id="ai" style="width:100%;margin:6px 0">Photo se saaman pehchanein</button><div id="aires"></div><div id="list" class="grid"></div>
 <h3>Bill</h3><div id="cart"></div><input id="disc" type="number" inputmode="decimal" placeholder="Discount (Rs)"><div class="total" id="total"></div>
-<div class="row"><button id="clear">Bill khaali karein</button><button class="p" id="print">Print karein</button></div>
-<div class="mgr"><details id="pbox"><summary>Product jodein ya badlein</summary>
-<input id="name" placeholder="Naam (English mein, jaise Sugar 1kg)"><input id="price" type="number" inputmode="decimal" placeholder="Rate (Rs)"><input id="code" placeholder="Barcode (ho to)"><input id="stock" type="number" inputmode="decimal" placeholder="Stock mein kitna hai (khaali = ginti nahi)"><div class="row"><button id="snap">Photo lein (scan chalu rakhein)</button><input type="file" id="file" accept="image/*"></div><img id="prev" hidden>
-<div class="row"><button class="p" id="save">Product save karein</button><button id="del">Product hatayein</button></div></details>
-<details class="mgr"><summary>Kam stock wale saaman</summary><div id="low"></div></details><details class="mgr"><summary>Aaj ki sale, PIN aur backup</summary><p id="sale"></p>
-<p>PIN badlein (sirf Manager):</p><div class="row"><input id="newpin" type="password" inputmode="numeric" placeholder="Naya Manager PIN (4+ ank)"><button id="setpin">PIN save karein</button></div><button id="backup">Backup download karein</button><p>Backup wapas laayein:</p><input type="file" id="restore" accept=".json"></details></div>
+<div class="row"><button id="clear">Bill khaali karein</button><button class="p" id="print">Print karein</button></div></section>
+<section class="tab" id="t-stock" hidden><input id="sq" placeholder="Saaman dhoondhein"><p id="ssum"></p><div id="slist"></div></section>
+<section class="tab" id="t-add" hidden><h3 id="addh">Naya product jodein</h3>
+<button class="p" id="scan2" style="width:100%">Camera chalu karein (barcode / photo)</button><div id="reader2"></div>
+<input id="name" placeholder="Naam (English mein, jaise Sugar 1kg)"><input id="price" type="number" inputmode="decimal" placeholder="Rate (Rs)"><input id="code" placeholder="Barcode (ho to)"><input id="stock" type="number" inputmode="decimal" placeholder="Stock mein kitna hai (khaali = ginti nahi)">
+<div class="row"><button id="snap">Photo lein</button><input type="file" id="file" accept="image/*"></div><img id="prev" hidden>
+<div class="row"><button class="p" id="save">Product save karein</button><button id="del">Product hatayein</button></div><button id="newform" style="width:100%">Form saaf karein</button><p id="savemsg"></p></section>
 </main>
+<nav id="nav" hidden><button data-t="home">Home</button><button data-t="bill">Billing</button><button data-t="stock">Stock</button><button data-t="add">Product</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script><script src="app.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script src="app.js?v=6"></script><script>if(!window.__veena)alert("app.js nayi nahi hai. GitHub par app.js dobara upload karein.")</script></body></html>
