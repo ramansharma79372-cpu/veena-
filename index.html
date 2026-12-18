@@ -11,16 +11,16 @@ button{background:#fff;color:#12241d}.p{background:#14503c;color:#fff;font-weigh
 input{width:100%;margin:4px 0;background:#fff}.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>*{flex:1}
 .row small{display:block}.n{flex:0 0 44px}.total{font-size:32px;font-weight:700;text-align:right;border-top:3px double #14503c;margin:10px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}details{margin-top:14px}summary{padding:8px 0;font-weight:700}
-</style></head><body><header>Veena Traders</header><main>
+.th{width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px}#prev{max-width:90px;border-radius:8px}.low{color:#a33}</style></head><body><header>Veena Traders</header><main>
 <button class="p" id="scan" style="width:100%">Barcode scan karein</button><div id="reader"></div>
-<input id="q" placeholder="Saaman ka naam ya barcode"><div id="list" class="grid"></div>
-<h3>Bill</h3><div id="cart"></div><div class="total" id="total"></div>
+<input id="q" placeholder="Saaman ka naam ya barcode"><button id="ai" style="width:100%;margin:6px 0">Photo se saaman pehchanein</button><div id="aires"></div><div id="list" class="grid"></div>
+<h3>Bill</h3><div id="cart"></div><input id="disc" type="number" inputmode="decimal" placeholder="Discount (Rs)"><div class="total" id="total"></div>
 <div class="row"><button id="clear">Bill khaali karein</button><button class="p" id="print">Print karein</button></div>
 <details id="pbox"><summary>Product jodein ya badlein</summary>
-<input id="name" placeholder="Naam (English mein, jaise Sugar 1kg)"><input id="price" type="number" inputmode="decimal" placeholder="Rate (Rs)"><input id="code" placeholder="Barcode (ho to)">
+<input id="name" placeholder="Naam (English mein, jaise Sugar 1kg)"><input id="price" type="number" inputmode="decimal" placeholder="Rate (Rs)"><input id="code" placeholder="Barcode (ho to)"><input id="stock" type="number" inputmode="decimal" placeholder="Stock mein kitna hai (khaali = ginti nahi)"><div class="row"><button id="snap">Photo lein (scan chalu rakhein)</button><input type="file" id="file" accept="image/*"></div><img id="prev" hidden>
 <div class="row"><button class="p" id="save">Product save karein</button><button id="del">Product hatayein</button></div></details>
-<details><summary>Aaj ki sale aur backup</summary><p id="sale"></p>
+<details><summary>Kam stock wale saaman</summary><div id="low"></div></details><details><summary>Aaj ki sale aur backup</summary><p id="sale"></p>
 <button id="backup">Backup download karein</button><p>Backup wapas laayein:</p><input type="file" id="restore" accept=".json"></details>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-<script src="app.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script><script src="app.js"></script></body></html>
