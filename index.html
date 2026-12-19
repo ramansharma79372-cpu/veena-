@@ -1,57 +1,118 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#a3002a">
-<title>Veena Traders Billing</title><link rel="manifest" href="manifest.json">
+<title>Veena Traders Billing</title><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="favicon-64.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4f1f1;color:#2a1519}
-button,input{font:inherit;padding:12px;border-radius:8px;border:1px solid #c9b3b7}
-button{background:#fff;color:#2a1519}.p{background:#a3002a;color:#fff;font-weight:700;border-color:#a3002a}
-input{width:100%;margin:4px 0;background:#fff}[hidden]{display:none!important}
-main{padding:12px 12px 90px;max-width:600px;margin:auto}h3{margin:16px 0 6px}
-.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>*{flex:1}.row small{display:block}.n{flex:0 0 44px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.low{color:#a33}
-#login{max-width:360px;margin:0 auto;padding:40px 20px;text-align:center}.lg{width:150px}#login h1{font:700 28px Georgia,serif;color:#a3002a;margin:8px 0}
-.big{width:100%;margin:8px 0;padding:18px;font-size:20px}
-#hdr{display:flex;align-items:center;gap:10px;background:#a3002a;color:#fff;padding:8px 14px;font:700 22px Georgia,serif}
-#hdr span{flex:1}#hdr button{padding:8px 12px;font:14px system-ui}.hl{height:40px;background:#fff;border-radius:6px;padding:2px}
-#nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #c9b3b7;padding-bottom:env(safe-area-inset-bottom,0px)}
-#nav button{flex:1;border:0;border-radius:0;padding:14px 2px;font-size:13px;background:#fff}#nav .on{color:#a3002a;font-weight:700;border-top:3px solid #a3002a}
-.total{font-size:32px;font-weight:700;text-align:right;border-top:3px double #a3002a;margin:10px 0}
-.th{width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px}#prev{max-width:90px;border-radius:8px}
-.air{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;text-align:left}.aimg{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+:root{--c:#a3002a;--cd:#7c0020;--ink:#1f1517;--mute:#7b6c70;--line:#e3dcdd;--bg:#f5f2f2;--card:#fff;--ok:#2e7d4f;--warn:#c27a00;--bad:#c0392b;--nav:62px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:3px solid #e8a3b3;outline-offset:1px}
+.p{background:var(--c);border-color:var(--c);color:#fff}.p:active{background:var(--cd)}
+input{width:100%;min-height:48px;margin:5px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+input:focus{border-color:var(--c)}[hidden]{display:none!important}
+h3{font:700 19px Georgia,serif;margin:22px 2px 8px}
+small{color:var(--mute)}p{margin:6px 0}
+main{padding:12px 14px calc(var(--nav) + 90px);max-width:560px;margin:auto}
+body.staff main{padding-bottom:110px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>*{flex:1}.row small{display:block}
+.n{flex:0 0 44px;min-height:40px;padding:0}.low{color:var(--bad)!important;font-weight:600}
+.card0,.tile{background:var(--card);border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 1px 2px rgba(60,20,30,.06)}
+/* login */
+#login{max-width:380px;margin:0 auto;padding:44px 22px 30px;text-align:center}.lg{width:132px}
+#login h1{font:700 30px Georgia,serif;color:var(--c);margin:10px 0 2px}#login>p{color:var(--mute);margin:0 0 26px}
+.role{display:flex;align-items:center;gap:14px;width:100%;margin:10px 0;padding:16px;text-align:left;border-radius:16px;min-height:76px}
+.role svg{width:30px;height:30px;flex:none}.role b{display:block;font-size:19px}.role small{display:block;font-weight:400;opacity:.85;color:inherit}
+#pinbox{margin-top:16px;text-align:left}#pin{letter-spacing:.5em;text-align:center;font-size:22px}#pinmsg{color:var(--bad);font-weight:600}
+/* header + nav */
+#hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;padding:9px 14px;padding-top:calc(9px + env(safe-area-inset-top,0px))}
+.hl{height:42px;width:42px;border-radius:50%;background:#fff;padding:2px;flex:none}
+#hdr span{flex:1;line-height:1.15}#hdr small{display:block;color:#f3c9d2;font-size:12px}#hdr b{font:700 20px Georgia,serif}
+#hdr button{min-height:38px;padding:6px 14px;background:transparent;color:#fff;border-color:#d6728a;font-size:14px}
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{flex:1;min-height:var(--nav);border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--mute);background:none;padding:0}
+#nav svg{width:24px;height:24px;padding:3px 12px;box-sizing:content-box;border-radius:14px}#nav .on{color:var(--c)}#nav .on svg{background:#f9e3e8}
+/* home */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.card{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(60,20,30,.06)}
+.card small{display:block;font-size:13px}.card b{display:block;font-size:22px;margin-top:2px;font-variant-numeric:tabular-nums}
+.card:first-child{grid-column:1/-1;background:var(--c);color:#fff;padding:18px}.card:first-child small{color:#f3c9d2}.card:first-child b{font-size:38px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:160px;background:var(--card);border-radius:16px;padding:12px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:11px;color:var(--mute);gap:3px}
+.bar{background:#d99aa9;border-radius:6px 6px 2px 2px;min-height:3px}.col:last-child .bar{background:var(--c)}.col:last-child{color:var(--ink);font-weight:700}
+#top p,#alerts p{background:var(--card);border-radius:12px;padding:10px 14px;margin:6px 0}
+/* billing */
+#reader,#reader2{border-radius:14px;overflow:hidden;margin:8px 0}#reader video,#reader2 video{border-radius:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid button{text-align:left;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;padding:8px 10px}.grid button:has(.th){padding-left:8px}
+.th{width:36px;height:36px;object-fit:cover;border-radius:8px;flex:none}
+#aires{margin-top:6px}.air{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0;text-align:left;padding:8px;border-color:#e8a3b3;background:#fff8fa}
+.aimg{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+#cart{background:var(--card);border-radius:16px;padding:4px 12px;box-shadow:0 1px 2px rgba(60,20,30,.06);border-bottom:3px dashed #e7d4d9}
+#cart:empty::before{content:"Bill khaali hai. Barcode scan karein ya photo se saaman pehchanein.";display:block;color:var(--mute);padding:22px 8px;text-align:center}
+#cart .row{padding:8px 0;border-bottom:1px solid #f0eaeb;margin:0}#cart .row:last-child{border:0}
+#cart .row div{font-weight:600}#cart .row small{font-weight:400;font-variant-numeric:tabular-nums}
+#modes{gap:0;background:#ece6e7;border-radius:12px;padding:4px}#modes button{border:0;background:none;min-height:42px;border-radius:9px;color:var(--mute)}
+#modes .p{background:var(--c);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}#cinfo{display:block;margin:2px 4px 6px}
+.checkout{position:sticky;bottom:var(--nav);z-index:4;background:#fff;border-radius:18px;padding:12px 14px;margin:14px 0;box-shadow:0 -4px 18px rgba(60,20,30,.14)}
+body.staff .checkout{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.tl{display:flex;justify-content:space-between;align-items:baseline}.tl span{color:var(--mute);font-weight:600}
+.total{font:800 32px system-ui;font-variant-numeric:tabular-nums;color:var(--c)}
+.card:last-child:nth-child(odd){grid-column:1/-1}.checkout .row{margin:8px 0 0}#clear{white-space:nowrap;font-size:14px;padding:10px 6px}.checkout #print{flex:2;font-size:18px;min-height:54px}
+#done{background:#eaf6ee;border:1px solid #bfe0cb;border-radius:16px;padding:14px;margin:10px 0}#done button,#done input{width:100%;margin:4px 0}
 body.staff #list,body.staff #nav{display:none}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:#fff;border-radius:10px;padding:12px}.card small{color:#7a5a60}.card b{display:block;font-size:20px;margin-top:4px}
-.bars{display:flex;align-items:flex-end;gap:6px;height:150px;background:#fff;border-radius:10px;padding:10px}.col{flex:1;text-align:center;font-size:11px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bar{background:#a3002a;border-radius:4px 4px 0 0;min-height:2px}
-.srow{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px;margin:6px 0}.srow .info{flex:1}.srow button{padding:8px 10px}.simg{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#eee;flex:none}
-.hrow{background:#fff;border-radius:10px;padding:10px;margin:6px 0}.hrow .hd{cursor:pointer}.hrow small{color:#7a5a60}#done{background:#e9f6ee;border-radius:10px;padding:12px;margin:10px 0}#done button,#done input{width:100%;margin:4px 0}#cinfo{color:#7a5a60}#modes .p{border-color:#a3002a}
+/* stock, history, add */
+.srow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px;margin:8px 0;box-shadow:0 1px 2px rgba(60,20,30,.06);border-left:5px solid var(--ok)}
+.srow:has(.low){border-left-color:var(--bad)}.srow .info{flex:1;font-weight:600}.srow small{font-weight:400}
+.srow button{min-height:40px;padding:6px 12px;font-size:14px}.simg{width:50px;height:50px;object-fit:cover;border-radius:10px;background:#eee;flex:none}
+#ssum,#hsum{color:var(--mute);font-weight:600}
+.hrow{background:var(--card);border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 2px rgba(60,20,30,.06)}.hrow .hd{cursor:pointer;font-variant-numeric:tabular-nums}.hrow small{font-weight:400}
+.hrow p{border-top:1px dashed var(--line);padding-top:6px;margin:6px 0}
+#prev{width:96px;height:96px;object-fit:cover;border-radius:14px;margin:6px 0}
+#addh{margin-top:6px}label{font-weight:600}
+/* splash */
+#splash{position:fixed;inset:0;z-index:99;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:so .5s ease 1.4s forwards}
+#splash img{width:200px;max-width:55vw}#splash b{font:700 26px Georgia,serif;color:var(--c);margin-top:14px}
+@keyframes so{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head><body>
-<div id="login"><img src="logo.png" alt="Veena Traders" class="lg"><h1>Veena Traders</h1><p>Kaun login kar raha hai?</p>
-<button class="p big" id="asMgr">Manager</button><button class="big" id="asStaff">Staff</button>
-<div id="pinbox" hidden><input id="pin" type="password" inputmode="numeric" placeholder="PIN daalein"><div class="row"><button id="pinBack">Peeche</button><button class="p" id="pinGo">Login</button></div><small id="pinmsg"></small></div></div>
-<header id="hdr" hidden><img src="logo.png" alt="" class="hl"><span>Veena Traders</span><button id="logout">Logout</button></header>
+<div id="splash"><img src="logo.png" alt=""><b>Veena Traders</b></div>
+<div id="login"><img src="logo.png" alt="Veena Traders" class="lg"><h1>Veena Traders</h1><p>Billing aur stock ka hisaab</p>
+<button class="p role" id="asMgr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span><b>Manager</b><small>Poora control: stock, product, payments</small></span></button>
+<button class="role" id="asStaff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span><b>Staff</b><small>Sirf billing</small></span></button>
+<div id="pinbox" hidden><label for="pin">Manager PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="••••"><small id="pinmsg"></small><div class="row"><button id="pinBack">Peeche</button><button class="p" id="pinGo">Login</button></div></div></div>
+<header id="hdr" hidden><img src="logo.png" alt="" class="hl"><span><small>Veena Traders</small><b id="ttl">Home</b></span><button id="logout">Logout</button></header>
 <main id="app" hidden>
 <section class="tab" id="t-home" hidden><div class="cards" id="cards"></div>
 <h3>Pichhle 7 din ki sale</h3><div class="bars" id="bars"></div>
 <h3>Sabse zyada bikne wale (30 din)</h3><div id="top"></div>
 <h3>Dhyan dein</h3><div id="alerts"></div>
-<h3>Settings</h3><div class="row"><input id="newpin" type="password" inputmode="numeric" placeholder="Naya Manager PIN (4+ ank)"><button id="setpin">PIN save karein</button></div>
-<p>Bill ki jaankari bhejne ke liye Manager ka WhatsApp number:</p><div class="row"><input id="mgwa" type="tel" inputmode="numeric" maxlength="10" placeholder="10 ank"><button id="mgsave">Save</button></div>
-<button id="backup" style="width:100%;margin:6px 0">Backup download karein</button><p>Backup wapas laayein:</p><input type="file" id="restore" accept=".json"></section>
+<h3>Settings</h3><div class="card0"><label>Manager PIN badlein</label><div class="row"><input id="newpin" type="password" inputmode="numeric" placeholder="Naya PIN (4+ ank)"><button id="setpin">Save</button></div>
+<label>Bill ki jaankari ke liye Manager ka WhatsApp number</label><div class="row"><input id="mgwa" type="tel" inputmode="numeric" maxlength="10" placeholder="10 ank"><button id="mgsave">Save</button></div>
+<button id="backup" style="width:100%;margin:8px 0">Backup download karein</button><label>Backup wapas laayein</label><input type="file" id="restore" accept=".json"></div></section>
 <section class="tab" id="t-bill" hidden>
-<button class="p" id="scan" style="width:100%">Barcode scan karein</button><div id="reader"></div>
-<input id="q" placeholder="Barcode likhein ya naam dhoondhein"><button id="ai" style="width:100%;margin:6px 0">Photo se saaman pehchanein</button><div id="aires"></div><div id="list" class="grid"></div>
-<h3>Bill</h3><div id="cart"></div><input id="disc" type="number" inputmode="decimal" placeholder="Discount (Rs)"><input id="mob" type="tel" inputmode="numeric" maxlength="10" placeholder="Grahak ka mobile number (10 ank)"><small id="cinfo"></small>
-<div class="row" id="modes"><button data-m="Cash">Cash</button><button data-m="UPI">UPI</button><button data-m="Card">Card</button></div><div class="total" id="total"></div>
-<div class="row"><button id="clear">Bill khaali karein</button><button class="p" id="print">Print karein</button></div><div id="done" hidden></div></section>
+<button class="p" id="scan" style="width:100%;min-height:56px;font-size:17px">Barcode scan karein</button><div id="reader"></div>
+<div class="card0"><input id="q" placeholder="Barcode likhein ya naam dhoondhein"><button id="ai" style="width:100%">Photo se saaman pehchanein</button><div id="aires"></div><div id="list" class="grid"></div></div>
+<h3>Bill</h3><div id="cart"></div>
+<div class="card0"><input id="disc" type="number" inputmode="decimal" placeholder="Discount (Rs)"><input id="mob" type="tel" inputmode="numeric" maxlength="10" placeholder="Grahak ka mobile number (10 ank)"><small id="cinfo"></small>
+<div class="row" id="modes"><button data-m="Cash">Cash</button><button data-m="UPI">UPI</button><button data-m="Card">Card</button></div></div>
+<div class="checkout"><div class="tl"><span>Kul rakam</span><div class="total" id="total"></div></div><div class="row"><button id="clear">Khaali karein</button><button class="p" id="print">Print karein</button></div></div><div id="done" hidden></div></section>
 <section class="tab" id="t-stock" hidden><input id="sq" placeholder="Saaman dhoondhein"><p id="ssum"></p><div id="slist"></div></section>
 <section class="tab" id="t-add" hidden><h3 id="addh">Naya product jodein</h3>
 <button class="p" id="scan2" style="width:100%">Camera chalu karein (barcode / photo)</button><div id="reader2"></div>
-<input id="name" placeholder="Naam (English mein, jaise Sugar 1kg)"><input id="price" type="number" inputmode="decimal" placeholder="Rate (Rs)"><input id="code" placeholder="Barcode (ho to)"><input id="stock" type="number" inputmode="decimal" placeholder="Stock mein kitna hai (khaali = ginti nahi)">
-<div class="row"><button id="snap">Photo lein</button><input type="file" id="file" accept="image/*"></div><img id="prev" hidden>
-<div class="row"><button class="p" id="save">Product save karein</button><button id="del">Product hatayein</button></div><button id="newform" style="width:100%">Form saaf karein</button><p id="savemsg"></p></section>
-<section class="tab" id="t-hist" hidden><h3>Payment history</h3><label>Date</label><input id="hd" type="date"><input id="hn" type="tel" inputmode="numeric" placeholder="Grahak ka mobile number (poora ya aakhri ank)"><button id="hclear" style="width:100%">Filter hatayein</button><p id="hsum"></p><div id="hlist"></div></section>
+<div class="card0"><input id="name" placeholder="Naam (English mein, jaise Sugar 1kg)"><input id="price" type="number" inputmode="decimal" placeholder="Rate (Rs)"><input id="code" placeholder="Barcode (ho to)"><input id="stock" type="number" inputmode="decimal" placeholder="Stock mein kitna hai (khaali = ginti nahi)">
+<div class="row"><button id="snap">Photo lein</button><input type="file" id="file" accept="image/*"></div><img id="prev" hidden></div>
+<div class="row"><button class="p" id="save">Product save karein</button><button id="del">Hatayein</button></div><button id="newform" style="width:100%">Form saaf karein</button><p id="savemsg"></p></section>
+<section class="tab" id="t-hist" hidden><h3>Payment history</h3><div class="card0"><label for="hd">Date</label><input id="hd" type="date"><input id="hn" type="tel" inputmode="numeric" placeholder="Grahak ka mobile number (poora ya aakhri ank)"><button id="hclear" style="width:100%">Filter hatayein</button></div><p id="hsum"></p><div id="hlist"></div></section>
 </main>
-<nav id="nav" hidden><button data-t="home">Home</button><button data-t="bill">Billing</button><button data-t="stock">Stock</button><button data-t="add">Product</button><button data-t="hist">Payments</button></nav>
+<nav id="nav" hidden>
+<button data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-t="bill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button>
+<button data-t="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg>Stock</button>
+<button data-t="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Product</button>
+<button data-t="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Payments</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
-<script src="app.js?v=7"></script><script>if(!window.__veena)alert("app.js nayi nahi hai. GitHub par app.js dobara upload karein.")</script></body></html>
+<script src="app.js?v=8"></script><script>if(!window.__veena)alert("app.js nayi nahi hai. GitHub par app.js dobara upload karein.")</script></body></html>

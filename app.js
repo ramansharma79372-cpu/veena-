@@ -12,6 +12,7 @@ function add(p){const i=db.cart.find(c=>c.pid===p.id);i?i.qty++:db.cart.push({pi
 function show(t){
   if(role!=='manager')t='bill';stop();
   document.querySelectorAll('.tab').forEach(s=>s.hidden=s.id!=='t-'+t);
+  $('ttl').textContent={home:'Home',bill:'Billing',stock:'Stock',add:'Product',hist:'Payments'}[t];
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   render();window.scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
